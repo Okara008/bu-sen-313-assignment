@@ -1,0 +1,22 @@
+1.  
+List performance: Render a list of 1,000 items
+using both ScrollView and FlatList,
+and compare scroll performance (use React Native's Performance Monitor or your
+device's frame rate overlay).
+
+
+2.  
+Flexbox layout challenge: Recreate a provided (Midsemester)
+screenshot's layout (a header, a scrollable body, and a fixed footer) using
+only Flexbox properties.
+
+
+3.  
+Platform styling: Modify a card component so its
+shadow/elevation differs correctly on iOS vs. Android, verified by running on
+both a simulator and emulator.
+
+
+4.  
+Design token system: Build a theme.ts file for a hypothetical app, then refactor three
+existing styled components to consume it instead of hardcoded values.
