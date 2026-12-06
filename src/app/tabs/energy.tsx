@@ -1,14 +1,14 @@
 import { StyleSheet, Text, View } from "react-native";
+import React from "react";
 
-export default function ProfileScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Energy</Text>
-    </View>
-  );
-}
+const energy = () => {
+	return (
+		<View>
+			<Text>energy</Text>
+		</View>
+	);
+};
 
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: 24, fontWeight: "600" },
-});
+export default energy;
+
+const styles = StyleSheet.create({});

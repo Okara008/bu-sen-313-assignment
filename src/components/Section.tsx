@@ -9,13 +9,16 @@ import {
 } from "react-native";
 import Svg, { Polyline } from "react-native-svg";
 import ChevronDoubleUp from "./ChevronDoubleUp";
+
 interface propTypes {
 	title: string;
-	img: ImageSourcePropType[];
-	cardTitle: string[];
-	profit: number[];
-	month: number[];
-	percentage: number[];
+	data: {
+		img: ImageSourcePropType[];
+		cardTitle: string[];
+		profit: number[];
+		month: number[];
+		percentage: number[];
+	};
 }
 
 function ChevronSingleRight() {
@@ -32,14 +35,14 @@ function ChevronSingleRight() {
 	);
 }
 
-const Section = ({
-	title,
-	img,
-	cardTitle,
-	month,
-	percentage,
-	profit,
-}: propTypes) => {
+const Section = ({ title, data }: propTypes) => {
+	let { img } = data;
+	let { cardTitle } = data;
+	let { month } = data;
+	let { percentage } = data;
+	let { profit } = data;
+
+
 	return (
 		<View style={styles.container}>
 			<View style={styles.titleContainer}>
@@ -60,56 +63,58 @@ const Section = ({
 				</Pressable>
 			</View>
 
-			<ScrollView horizontal style={styles.cardContainer}>
-				{month.map((month, i) => (
-					<View style={styles.card} key={i}>
-						<Image source={img[i]} style={styles.img} />
-						<View>
-							<View
-								style={{
-									flexDirection: "row",
-									justifyContent: "space-between",
-									marginBlock: 5,
-									alignItems: "baseline",
-
-									marginBottom: 10,
-								}}
-							>
-								<Text style={{ color: "white", fontSize: 18 }}>
-									{cardTitle[i]}
-								</Text>
-
-								<View style={styles.tag}>
-									<ChevronDoubleUp />
-
-									<Text
-										style={{
-											fontSize: 8,
-											color: "#6FCF97",
-										}}
-									>
-										{profit[i]}
-									</Text>
-								</View>
-							</View>
-							<Text style={{ color: "rgb(251, 243, 235)" }}>
-								<Text style={{ fontWeight: 800 }}>
-									{percentage[i]}%
-								</Text>
-								<Text
+			<ScrollView horizontal>
+				<View style={styles.cardContainer}>
+					{month.map((month, i) => (
+						<View style={styles.card} key={i}>
+							<Image source={img[i]} style={styles.img} />
+							<View>
+								<View
 									style={{
-										fontWeight: 100,
-										fontSize: 12,
-										color: "rgba(251, 243, 235, .6)",
+										flexDirection: "row",
+										justifyContent: "space-between",
+										marginBlock: 5,
+										alignItems: "baseline",
+
+										marginBottom: 10,
 									}}
 								>
-									{" "}
-									returns in {month} months{" "}
+									<Text style={{ color: "white", fontSize: 18 }}>
+										{cardTitle[i]}
+									</Text>
+
+									<View style={styles.tag}>
+										<ChevronDoubleUp />
+
+										<Text
+											style={{
+												fontSize: 8,
+												color: "#6FCF97",
+											}}
+										>
+											{profit[i]}
+										</Text>
+									</View>
+								</View>
+								<Text style={{ color: "rgb(251, 243, 235)" }}>
+									<Text style={{ fontWeight: 800 }}>
+										{percentage[i]}%
+									</Text>
+									<Text
+										style={{
+											fontWeight: 100,
+											fontSize: 12,
+											color: "rgba(251, 243, 235, .6)",
+										}}
+									>
+										{" "}
+										returns in {month} months{" "}
+									</Text>
 								</Text>
-							</Text>
+							</View>
 						</View>
-					</View>
-				))}
+					))}
+				</View>
 			</ScrollView>
 		</View>
 	);

@@ -15,20 +15,23 @@ import IMG3 from "../../../assets/pics/image3.png";
 import IMG4 from "../../../assets/pics/image4.png";
 import INFO from "../../../assets/pics/information.png";
 import MAP from "../../../assets/pics/map.png";
+import { availableStockMockData } from "@/data/availableStockMockData";
+import Head from "@/components/Head";
 
 export default function HomeScreen() {
 	const insets = useSafeAreaInsets();
 	return (
-		<ScrollView>
-			<View
-				style={[
-					styles.container,
-					{
-						paddingTop: insets.top,
-						paddingBottom: insets.bottom,
-					},
-				]}
-			>
+		<View
+		style={[
+			styles.container,
+			{
+				paddingTop: insets.top,
+				paddingBottom: insets.bottom,
+			},
+		]}
+		>
+		<Head />
+			<ScrollView>
 				<StatusBar barStyle="light-content" />
 				<Pressable>
 					<Image source={INFO} style={styles.icon} />
@@ -42,23 +45,15 @@ export default function HomeScreen() {
 
 				<Section
 					title="Available Stock"
-					img={[IMG1, IMG2, IMG3]}
-					cardTitle={["Millmando", "Millmando", "Millmando"]}
-					profit={[0.523, 0.267, 0.281]}
-					percentage={[15.8, 7.5, 8.0]}
-					month={[3, 9, 7]}
+					data={availableStockMockData}
 				/>
 
 				<Section
 					title="Active investments"
-					img={[IMG3, IMG4, IMG1]}
-					cardTitle={["Millmando", "Millmando", "Millmando"]}
-					profit={[0.523, 0.267, 0.281]}
-					percentage={[15.8, 7.5, 8.0]}
-					month={[3, 9, 7]}
+					data={availableStockMockData}
 				/>
-			</View>
-		</ScrollView>
+			</ScrollView>
+		</View>
 	);
 }
 

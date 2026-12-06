@@ -1,14 +1,19 @@
 import { StyleSheet, Text, View } from "react-native";
+import React from "react";
+import { Link } from "expo-router";
 
-export default function SettingsScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Invest</Text>
-    </View>
-  );
-}
+const home = () => {
+	return (
+		<View
+			style={{ flex: 1, alignItems: "center", justifyContent: "center" }}
+		>
+			<Link href="/" style={{ fontSize: 20, textDecorationLine: 'underline', color: 'blue' }}>
+				Go home
+			</Link>
+		</View>
+	);
+};
 
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: 24, fontWeight: "600" },
-});
+export default home;
+
+const styles = StyleSheet.create({});
