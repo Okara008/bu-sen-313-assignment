@@ -6,7 +6,7 @@ export default function SettingsScreen() {
 			style={{ flex: 1, alignItems: "center", justifyContent: "center" }}
 		>
 			<View style={styles.card}>
-				<Text style={styles.title}>Home</Text>
+				<Text style={styles.title}>Platform</Text>
 			</View>
 		</View>
 	);
